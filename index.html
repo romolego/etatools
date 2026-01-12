@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эталон Tools</title>
+    <style>
+        /* CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px 20px;
+            row-gap: 32px;
+            margin-top: 40px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+            width: 200px;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-icon {
+            width: 100%;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-icon svg {
+            width: 76px;
+            height: 76px;
+            stroke: #4a4a4a;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card-label {
+            font-size: 19px;
+            font-weight: 700;
+            color: #1a1a1a;
+            text-align: center;
+            margin-top: 12px;
+            line-height: 1.3;
+            width: 100%;
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+            pointer-events: none;
+            border-radius: 16px;
+        }
+
+        .card:hover .card-overlay,
+        .card.is-open .card-overlay {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .card-overlay-text {
+            font-size: 15px;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px 16px;
+                row-gap: 32px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 190px;
+                height: 190px;
+                padding: 0;
+            }
+
+            .card-icon {
+                height: 100%;
+            }
+
+            .card-icon svg {
+                width: 80px;
+                height: 80px;
+            }
+
+            .card-label {
+                width: 100%;
+                max-width: 190px;
+            }
+
+            .card-label {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                row-gap: 28px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 190px;
+                height: 190px;
+                margin: 0 auto;
+            }
+
+            .card-label {
+                width: 100%;
+                max-width: 190px;
+            }
+
+            .card-label {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Эталон Tools</h1>
+            <p class="subtitle">Сервисы для ежедневной работы органов власти</p>
+        </header>
+
+        <div class="cards-grid">
+            <!-- Карточка 1: Мировое время -->
+            <a href="world-time.html" class="card-link" data-card="1">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </div>
+                    <div class="card-overlay">
+                        <div class="card-overlay-text">Сравнение часовых поясов. Сохраняйте набор городов по ссылке.</div>
+                    </div>
+                </div>
+                <div class="card-label">Мировое время</div>
+            </a>
+
+            <!-- Карточка 2: Таймер -->
+            <a href="timer.html" class="card-link" data-card="2">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 2h4"></path>
+                            <path d="M12 14v-4"></path>
+                            <path d="M4.93 4.93l1.41 1.41"></path>
+                            <path d="M17.66 6.34l1.41-1.41"></path>
+                            <path d="M6.34 17.66l-1.41 1.41"></path>
+                            <path d="M19.07 19.07l-1.41-1.41"></path>
+                            <path d="M12 8a4 4 0 1 0 4 4"></path>
+                            <path d="M21 12a9 9 0 1 1-9-9"></path>
+                        </svg>
+                    </div>
+                    <div class="card-overlay">
+                        <div class="card-overlay-text">Таймер для задач и совещаний. Быстрый запуск, пауза, сигнал окончания.</div>
+                    </div>
+                </div>
+                <div class="card-label">Таймер</div>
+            </a>
+
+            <!-- Карточка 3: Дорожный калькулятор -->
+            <a href="road-calc.html" class="card-link" data-card="3">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path>
+                            <path d="m14.5 12.5 2-2"></path>
+                            <path d="m11.5 9.5 2-2"></path>
+                            <path d="m8.5 6.5 2-2"></path>
+                            <path d="m17.5 15.5 2-2"></path>
+                        </svg>
+                    </div>
+                    <div class="card-overlay">
+                        <div class="card-overlay-text">Расчёты для дорог: расстояния, объёмы материалов, ориентировочная стоимость.</div>
+                    </div>
+                </div>
+                <div class="card-label">Дорожный калькулятор</div>
+            </a>
+
+            <!-- Карточка 4: Анонимизатор -->
+            <a href="https://anonimizator.ru" target="_blank" rel="noopener noreferrer" class="card-link" data-card="4">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <div class="card-overlay">
+                        <div class="card-overlay-text">Шифрует персональные данные в таблицах для безопасной работы с ИИ.</div>
+                    </div>
+                </div>
+                <div class="card-label">Анонимизатор</div>
+            </a>
+
+            <!-- Карточка 5: PDF-инструменты -->
+            <a href="pdf-tools.html" class="card-link" data-card="5">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <path d="M14 2v6h6"></path>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="card-overlay">
+                        <div class="card-overlay-text">OCR, поворот, удаление страниц, объединение PDF. Всё в одном месте.</div>
+                    </div>
+                </div>
+                <div class="card-label">PDF-инструменты</div>
+            </a>
+
+            <!-- Карточка 6: Транскрибация -->
+            <a href="transcription.html" class="card-link" data-card="6">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </div>
+                    <div class="card-overlay">
+                        <div class="card-overlay-text">Распознаёт речь из аудио/видео и выдаёт текст с разбивкой по абзацам.</div>
+                    </div>
+                </div>
+                <div class="card-label">Транскрибация</div>
+            </a>
+
+            <!-- Карточка 7: Сравнение текстов -->
+            <a href="https://romolego.github.io/text_comparison" target="_blank" rel="noopener noreferrer" class="card-link" data-card="7">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v18"></path>
+                            <path d="M2 7h20"></path>
+                            <path d="M2 17h20"></path>
+                            <path d="M8 7h8"></path>
+                            <path d="M8 17h8"></path>
+                            <path d="M5 12h14"></path>
+                        </svg>
+                    </div>
+                    <div class="card-overlay">
+                        <div class="card-overlay-text">Показывает различия между версиями текста. Быстро видно, что изменили.</div>
+                    </div>
+                </div>
+                <div class="card-label">Сравнение текстов</div>
+            </a>
+
+            <!-- Карточка 8: Сокращатель ссылок -->
+            <a href="link-shortener.html" class="card-link" data-card="8">
+                <div class="card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                    </div>
+                    <div class="card-overlay">
+                        <div class="card-overlay-text">Короткие ссылки, QR-код и статистика переходов. Управление ссылкой владельцем.</div>
+                    </div>
+                </div>
+                <div class="card-label">Сокращатель ссылок</div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        /* JS */
+        (function() {
+            const cardLinks = document.querySelectorAll('.card-link');
+            const cards = document.querySelectorAll('.card');
+            let isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+            // Обработка кликов для тач-устройств
+            if (isTouchDevice) {
+                cardLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        const card = this.querySelector('.card');
+                        const isOpen = card.classList.contains('is-open');
+                        
+                        // Если ссылка ведет на #, предотвращаем переход
+                        if (this.getAttribute('href') === '#') {
+                            e.preventDefault();
+                        }
+                        
+                        e.stopPropagation();
+                        
+                        // Закрываем все карточки
+                        cards.forEach(c => c.classList.remove('is-open'));
+                        
+                        // Открываем текущую, если она была закрыта
+                        if (!isOpen) {
+                            card.classList.add('is-open');
+                        }
+                    });
+                });
+
+                // Закрытие при клике вне карточек
+                document.addEventListener('click', function(e) {
+                    if (!e.target.closest('.card-link')) {
+                        cards.forEach(card => card.classList.remove('is-open'));
+                    }
+                });
+            } else {
+            // Для десктопа: предотвращаем переход по ссылкам с href="#"
+            cardLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === '#' || !href) {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                    });
+                }
+            });
+            }
+        })();
+    </script>
+</body>
+</html>
